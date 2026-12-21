@@ -38,6 +38,7 @@ Apps in Spotify's development mode only work for the app owner and up to 25 user
 
 - After changing `style.css` or a `.js` file, bump the `?v=` number on its link in `index.html`. GitHub Pages lets browsers cache files for 10 minutes, so without the bump phones can keep the old version.
 - Play counts aren't shown: Spotify's Web API doesn't provide them.
+- html2canvas loads from jsDelivr with an `integrity` hash, so the browser refuses it if the CDN copy is ever altered. Changing its version means updating the hash: `curl -sL <url> | openssl dgst -sha384 -binary | openssl base64 -A`.
 
 ---
 
