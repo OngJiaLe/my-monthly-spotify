@@ -125,7 +125,7 @@ body { margin: 0; padding: 16px; box-sizing: border-box; min-height: 100vh; min-
 .bp-feat small { font-size: 13px; }
 .bp-row { font-size: 13px; }
 .t-boarding .barcode { margin-top: 4px; }
-.t-boarding .foot { color: #334155; }
+.t-boarding .foot { color: #334155; } .t-boarding a { color: #1D4ED8; }
 
 /* Newspaper */
 .t-newspaper { background: #F4F1EA; color: #111; font-family: "Playfair Display", Georgia, serif; display: flex; flex-direction: column; gap: 10px; }
@@ -137,7 +137,7 @@ body { margin: 0; padding: 16px; box-sizing: border-box; min-height: 100vh; min-
 .np-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 10px 16px; padding-top: 10px; border-top: 1px solid #111; }
 .np-cols b { display: block; font-size: 15px; line-height: 1.2; }
 .np-cols i { font-size: 12px; color: #444; }
-.t-newspaper .foot { font-family: Inter, system-ui, sans-serif; color: #444; }
+.t-newspaper .foot { font-family: Inter, system-ui, sans-serif; color: #444; } .t-newspaper a { color: #111; }
 
 /* Terminal */
 .t-terminal { background: #0B0F0B; color: #3BFF6E; font-family: VT323, monospace; font-size: 20px; line-height: 1.2; display: flex; flex-direction: column; gap: 8px; }
@@ -153,12 +153,12 @@ body { margin: 0; padding: 16px; box-sizing: border-box; min-height: 100vh; min-
 .pl-row { display: flex; justify-content: space-between; margin: 8px 0 6px; }
 .pl-photo { width: 100px; box-sizing: border-box; padding: 8px 8px 10px; background: #fff; box-shadow: 0 4px 10px #0003; }
 .pl-0 { transform: rotate(-4deg); } .pl-1 { transform: rotate(3deg) translateY(6px); } .pl-2 { transform: rotate(-2deg); }
-.pl-img { height: 84px; display: flex; align-items: center; justify-content: center; color: #fff; font-size: 48px; font-weight: 700; }
+.pl-img { width: 84px; height: 84px; display: flex; align-items: center; justify-content: center; color: #fff; font-size: 48px; font-weight: 700; }
 .pl-cap { min-height: 40px; padding-top: 6px; font-size: 17px; font-weight: 700; line-height: 1; text-align: center; }
 .pl-note { padding: 14px 16px; background: #FFFBEF; display: flex; flex-direction: column; gap: 4px; font-size: 20px; line-height: 1.1; box-shadow: 0 2px 6px #0002; }
 .pl-note small { font-size: 16px; color: #5A4C3E; }
 .pl-tot { margin-top: 4px; padding-top: 6px; border-top: 2px solid #2B2520; font-weight: 700; }
-.t-polaroid .foot { font-family: Inter, system-ui, sans-serif; color: #3F352B; }
+.t-polaroid .foot { font-family: Inter, system-ui, sans-serif; color: #3F352B; } .t-polaroid a { color: #2B2520; }
 
 /* Library card */
 .t-library { background: #3B2F2F; color: #2A2118; font-family: "Special Elite", "Courier New", monospace; display: flex; flex-direction: column; gap: 14px; }

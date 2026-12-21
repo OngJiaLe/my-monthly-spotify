@@ -50,7 +50,7 @@ async function show(name) {
   r.offsetHeight; // force layout so the new fonts start loading before we wait on them
   await document.fonts.ready;
   // Render the PNG up front so the tap downloads instantly.
-  const canvas = await html2canvas(r, { scale: 2 });
+  const canvas = await html2canvas(r, { scale: 2, useCORS: true }) // useCORS: draw Spotify album art into the PNG;
   canvas.toBlob(b => {
     if (r.className === 't-' + name) image = new File([b], `listening-receipt-${name}.png`, { type: 'image/png' });
   });

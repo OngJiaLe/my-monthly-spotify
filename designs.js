@@ -15,6 +15,8 @@ function prep(items) {
       n: i + 1, nn: String(i + 1).padStart(2, '0'), time: fmt(t.duration_ms),
       title: esc(t.name), artist: esc(t.artists.map(a => a.name).join(', ')),
       pct: Math.round(t.duration_ms / longest * 100),
+      // Album art, ~300px (Spotify lists 640, 300, 64). Empty for local files without art.
+      cover: esc(t.album?.images?.find(img => img.width <= 300)?.url ?? t.album?.images?.[0]?.url ?? ''),
     })),
   };
 }
@@ -34,7 +36,7 @@ const topArtist = d => {
 const daysFromNow = n => new Date(Date.now() + n * 864e5).toLocaleDateString(undefined, { day: 'numeric', month: 'short', year: 'numeric' });
 const ordinal = n => n + ({ 1: 'ST', 2: 'ND', 3: 'RD' }[n] || 'TH');
 const flightNo = () => { const t = new Date(); return 'LR-' + String(t.getMonth() + 1).padStart(2, '0') + String(t.getDate()).padStart(2, '0'); };
-const PHOTO_COLORS = ['#C2410C', '#1D4ED8', '#15803D']; // stand-ins for album covers
+const PHOTO_COLORS = ['#C2410C', '#1D4ED8', '#15803D']; // shown when a track has no album art
 
 // Each design returns the receipt's inner HTML; the footer is added by show().
 const DESIGNS = {
@@ -131,7 +133,9 @@ const DESIGNS = {
   polaroid: ({ tracks, ...d }) => `
     <h1 class="pl-h">Listening Receipt</h1>
     <p class="pl-k">top ${d.count} · last 4 weeks</p>
-    <div class="pl-row">${tracks.slice(0, 3).map((t, i) => `<div class="pl-photo pl-${i}"><div class="pl-img" style="background:${PHOTO_COLORS[i]}">${t.n}</div><div class="pl-cap">${t.title}</div></div>`).join('')}</div>
+    <div class="pl-row">${tracks.slice(0, 3).map((t, i) => `<div class="pl-photo pl-${i}">${t.cover
+      ? `<img class="pl-img" src="${t.cover}" crossorigin="anonymous" alt="">`
+      : `<div class="pl-img" style="background:${PHOTO_COLORS[i]}">${t.n}</div>`}<div class="pl-cap">${t.n}. ${t.title}</div></div>`).join('')}</div>
     <div class="pl-note">${tracks.slice(3).map(t => `<div class="row"><span class="grow">${t.n}. ${t.title} <small>${t.artist}</small></span><span>${t.time}</span></div>`).join('')}
       <div class="row pl-tot"><span>total</span><span>${d.total}</span></div></div>`,
 
