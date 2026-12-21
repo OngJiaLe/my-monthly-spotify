@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Listening Receipt — design previews</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Caveat:wght@700&family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,700;0,900;1,400&family=Press+Start+2P&family=Space+Grotesk:wght@500;700&family=Space+Mono:wght@400;700&family=Special+Elite&family=VT323&display=swap">
+<link rel="stylesheet" href="style.css?v=2">
+<link rel="stylesheet" href="preview.css?v=1">
+</head>
+<body>
+<header class="pv-head">
+  <h1>Listening Receipt — design previews</h1>
+  <p>Sample songs, not your real data. Polaroid's coloured squares stand in for album covers. <a href="./">Back to the app</a></p>
+</header>
+<main class="pv" id="pv"></main>
+<script src="designs.js?v=2"></script>
+<script src="preview-designs.js?v=1"></script>
+<script>
+const sample = [['Espresso', 'Sabrina Carpenter', 175], ['Birds of a Feather', 'Billie Eilish', 210], ['Good Luck, Babe!', 'Chappell Roan', 218], ['APT.', 'ROSÉ|Bruno Mars', 169], ['Die With A Smile', 'Lady Gaga|Bruno Mars', 251], ['Not Like Us', 'Kendrick Lamar', 274], ['Too Sweet', 'Hozier', 251], ['Beautiful Things', 'Benson Boone', 180], ['Feather', 'Sabrina Carpenter', 185], ['Pink Pony Club', 'Chappell Roan', 258]]
+  .map(([name, artists, s]) => ({ name, duration_ms: s * 1000, artists: artists.split('|').map(name => ({ name })) }));
+const data = prep(sample);
+const all = [
+  ['classic', 'Classic receipt', 'in app', DESIGNS], ['bold', 'Bold story', 'in app', DESIGNS], ['cassette', 'Cassette', 'in app', DESIGNS], ['minimal', 'Minimal dark', 'in app', DESIGNS],
+  ['ticket', 'Concert ticket', 'new', NEW_DESIGNS], ['vinyl', 'Vinyl sleeve', 'new', NEW_DESIGNS], ['boarding', 'Boarding pass', 'new', NEW_DESIGNS], ['newspaper', 'Newspaper', 'new', NEW_DESIGNS],
+  ['terminal', 'Retro terminal', 'new', NEW_DESIGNS], ['polaroid', 'Polaroid stack', 'new', NEW_DESIGNS], ['library', 'Library card', 'new', NEW_DESIGNS], ['pixel', 'Pixel handheld', 'new', NEW_DESIGNS],
+];
+document.getElementById('pv').innerHTML = all.map(([key, name, tag, set], i) => `
+  <section><p class="pv-label">${i + 1} · ${name} <span>(${tag})</span></p>
+  <div class="rcpt t-${key}">${set[key](data)}<p class="foot">Created by <a href="https://github.com/OngJiaLe">@OngJiaLe</a></p></div></section>`).join('');
+</script>
+</body>
+</html>
