@@ -7,7 +7,7 @@ Your top 10 Spotify tracks from the last 4 weeks, printed as a receipt.
 ## Features
 
 - Log in with Spotify and see your top 10 tracks, total play time and artist count.
-- Four designs: Classic receipt (default), Bold, Cassette and Minimal. Your pick is remembered on that device.
+- 12 designs: Classic receipt (default), Bold, Cassette, Minimal, Ticket, Vinyl, Boarding pass, Newspaper, Terminal, Polaroid, Library card and Pixel. Your pick is saved in your browser, so it stays on that device.
 - Save as image: downloads the receipt as a PNG in the design you picked.
 
 ## How it works
@@ -21,8 +21,8 @@ It's a static page with no backend:
 | File | What it holds |
 | --- | --- |
 | `index.html` | Page markup |
-| `style.css` | Styles for the page and all four designs |
-| `designs.js` | Track data prep and the four design templates (no network or page state) |
+| `style.css` | Styles for the page and all 12 designs |
+| `designs.js` | Track data prep and the 12 design templates (no network or page state) |
 | `app.js` | Spotify login, design picker, Save as image |
 
 ## Run your own copy

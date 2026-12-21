@@ -34,7 +34,7 @@ async function getToken(code) {
   return (await res.json()).access_token;
 }
 
-const FONTS = 'https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&family=Space+Mono:wght@400;700&display=swap';
+const FONTS = 'https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Caveat:wght@700&family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,700;0,900;1,400&family=Press+Start+2P&family=Space+Grotesk:wght@500;700&family=Space+Mono:wght@400;700&family=Special+Elite&family=VT323&display=swap';
 let fontsLoaded; // classic needs no web fonts, so only fetch them on first switch away from it
 const loadFonts = () => fontsLoaded ??= new Promise(ok => document.head.append(Object.assign(document.createElement('link'), { rel: 'stylesheet', href: FONTS, onload: ok, onerror: ok })));
 
@@ -58,7 +58,7 @@ async function show(name) {
 
 function render(items) {
   data = prep(items);
-  picker.style.display = 'flex';
+  picker.style.display = 'grid';
   save.style.display = 'block';
   picker.onclick = e => e.target.dataset.d && show(e.target.dataset.d);
   show(localStorage.design);
