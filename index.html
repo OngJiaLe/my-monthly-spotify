@@ -4,116 +4,19 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>My Monthly Spotify</title>
-<style>
-  body { background: #ddd; font-family: "Courier New", monospace; display: flex; justify-content: center; padding: 1rem; margin: 0; }
-  .receipt { background: #fff; box-sizing: border-box; width: 100%; max-width: 388px; padding: 1.5rem; box-shadow: 0 2px 8px #0003; }
-  h1 { text-align: center; font-size: 1.3rem; margin: 0; }
-  .c { text-align: center; }
-  table { width: 100%; border-collapse: collapse; font-size: .85rem; }
-  td { padding: .3rem 0; vertical-align: top; }
-  td:last-child { text-align: right; white-space: nowrap; padding-left: .5rem; }
-  small { color: #555; }
-  hr { border: 0; border-top: 1px dashed #000; }
-  button { font: inherit; padding: .5rem 1rem; margin-top: 1rem; width: 100%; cursor: pointer; }
-  a { color: inherit; }
-</style>
+<link rel="stylesheet" href="style.css">
 <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
 </head>
 <body>
-<div class="receipt" id="r">
+<div id="picker" class="bar" role="group" aria-label="Design">
+  <button data-d="classic">Classic</button><button data-d="bold">Bold</button><button data-d="cassette">Cassette</button><button data-d="minimal">Minimal</button>
+</div>
+<div id="r" class="t-classic">
   <h1>MY MONTHLY SPOTIFY</h1>
   <p class="c" id="msg">Loading…</p>
 </div>
-<script>
-// Create an app at https://developer.spotify.com/dashboard and paste its Client ID here.
-// Add http://127.0.0.1:8888/ as a Redirect URI in the app settings.
-const CLIENT_ID = '76e6cda4548a4ccd8d881c37c406f191';
-const REDIRECT = location.origin + location.pathname;
-const r = document.getElementById('r');
-const msg = document.getElementById('msg');
-
-const b64url = buf => btoa(String.fromCharCode(...new Uint8Array(buf)))
-  .replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
-const esc = s => s.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
-const fmt = ms => { const s = Math.round(ms / 1000); return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); };
-
-// PKCE login: no client secret, no backend.
-async function login() {
-  const verifier = b64url(crypto.getRandomValues(new Uint8Array(64)));
-  sessionStorage.verifier = verifier;
-  const challenge = b64url(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(verifier)));
-  location = 'https://accounts.spotify.com/authorize?' + new URLSearchParams({
-    client_id: CLIENT_ID, response_type: 'code', redirect_uri: REDIRECT,
-    scope: 'user-top-read', code_challenge_method: 'S256', code_challenge: challenge,
-  });
-}
-
-async function getToken(code) {
-  const res = await fetch('https://accounts.spotify.com/api/token', {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-    body: new URLSearchParams({
-      client_id: CLIENT_ID, grant_type: 'authorization_code', code,
-      redirect_uri: REDIRECT, code_verifier: sessionStorage.verifier,
-    }),
-  });
-  if (!res.ok) throw new Error('token request failed: ' + res.status);
-  return (await res.json()).access_token;
-}
-
-function render(tracks) {
-  const now = new Date();
-  const total = tracks.reduce((sum, t) => sum + t.duration_ms, 0);
-  r.innerHTML = `
-    <h1>MY MONTHLY SPOTIFY</h1>
-    <p class="c">TOP 10 · LAST 4 WEEKS<br>${now.toLocaleDateString(undefined, { dateStyle: 'full' })}</p>
-    <hr>
-    <table>${tracks.map((t, i) => `
-      <tr><td>${i + 1}. ${esc(t.name)}<br><small>${esc(t.artists.map(a => a.name).join(', '))}</small></td>
-      <td>${fmt(t.duration_ms)}</td></tr>`).join('')}
-    </table>
-    <hr>
-    <table><tr><td>ITEM COUNT:</td><td>${tracks.length}</td></tr>
-    <tr><td><b>TOTAL:</b></td><td><b>${fmt(total)}</b></td></tr></table>
-    <hr>
-    <p class="c">THANK YOU FOR LISTENING!</p>
-    <hr>
-    <p class="c"><small>Created by <a href="https://github.com/OngJiaLe">@OngJiaLe</a></small></p>
-    <button data-html2canvas-ignore onclick="saveImage()">Save as image</button>`;
-  // Render the PNG up front so the tap downloads instantly.
-  html2canvas(r, { scale: 2 }).then(c => c.toBlob(b => {
-    image = new File([b], 'my-monthly-spotify.png', { type: 'image/png' });
-  }));
-}
-
-let image;
-function saveImage() {
-  if (!image) return; // still rendering
-  const a = document.createElement('a');
-  a.href = URL.createObjectURL(image);
-  a.download = image.name;
-  a.click();
-}
-
-(async () => {
-  const code = new URLSearchParams(location.search).get('code');
-  if (!code) {
-    msg.innerHTML = '<button onclick="login()">Log in with Spotify</button>';
-    return;
-  }
-  history.replaceState(null, '', REDIRECT); // drop ?code= so refresh doesn't reuse it
-  try {
-    const token = await getToken(code);
-    // short_term = Spotify's ~4-week window; the closest the API offers to "last 30 days".
-    const res = await fetch('https://api.spotify.com/v1/me/top/tracks?time_range=short_term&limit=10', {
-      headers: { Authorization: 'Bearer ' + token },
-    });
-    if (!res.ok) throw new Error('top tracks request failed: ' + res.status);
-    render((await res.json()).items);
-  } catch (e) {
-    msg.textContent = 'Error: ' + e.message;
-  }
-})();
-</script>
+<button id="save" class="bar" onclick="saveImage()">Save as image</button>
+<script src="designs.js"></script>
+<script src="app.js"></script>
 </body>
 </html>
