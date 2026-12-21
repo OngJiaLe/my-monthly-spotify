@@ -80,7 +80,7 @@ function render(tracks) {
     <hr>
     <p class="c"><small>Created by <a href="https://github.com/OngJiaLe">@OngJiaLe</a></small></p>
     <button data-html2canvas-ignore onclick="saveImage()">Save as image</button>`;
-  // Render the PNG up front: iOS only allows share() right after a tap, not after a slow await.
+  // Render the PNG up front so the tap downloads instantly.
   html2canvas(r, { scale: 2 }).then(c => c.toBlob(b => {
     image = new File([b], 'my-monthly-spotify.png', { type: 'image/png' });
   }));
@@ -89,8 +89,6 @@ function render(tracks) {
 let image;
 function saveImage() {
   if (!image) return; // still rendering
-  // Phones: share sheet has "Save Image" to Photos. Desktop: plain download.
-  if (navigator.canShare?.({ files: [image] })) return navigator.share({ files: [image] }).catch(() => {});
   const a = document.createElement('a');
   a.href = URL.createObjectURL(image);
   a.download = image.name;
