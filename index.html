@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>My Monthly Spotify</title>
 <style>
-  body { background: #ddd; font-family: "Courier New", monospace; display: flex; justify-content: center; padding: 2rem; margin: 0; }
-  .receipt { background: #fff; width: 340px; padding: 1.5rem; box-shadow: 0 2px 8px #0003; }
+  body { background: #ddd; font-family: "Courier New", monospace; display: flex; justify-content: center; padding: 1rem; margin: 0; }
+  .receipt { background: #fff; box-sizing: border-box; width: 100%; max-width: 388px; padding: 1.5rem; box-shadow: 0 2px 8px #0003; }
   h1 { text-align: center; font-size: 1.3rem; margin: 0; }
   .c { text-align: center; }
   table { width: 100%; border-collapse: collapse; font-size: .85rem; }
@@ -15,8 +15,9 @@
   small { color: #555; }
   hr { border: 0; border-top: 1px dashed #000; }
   button { font: inherit; padding: .5rem 1rem; margin-top: 1rem; width: 100%; cursor: pointer; }
-  @media print { body { background: #fff; } button { display: none; } .receipt { box-shadow: none; } }
+  a { color: inherit; }
 </style>
+<script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
 </head>
 <body>
 <div class="receipt" id="r">
@@ -25,7 +26,7 @@
 </div>
 <script>
 // Create an app at https://developer.spotify.com/dashboard and paste its Client ID here.
-// Add https://ongjiale.github.io/my-monthly-spotify/ as a Redirect URI in the app settings.
+// Add http://127.0.0.1:8888/ as a Redirect URI in the app settings.
 const CLIENT_ID = '76e6cda4548a4ccd8d881c37c406f191';
 const REDIRECT = location.origin + location.pathname;
 const r = document.getElementById('r');
@@ -76,7 +77,24 @@ function render(tracks) {
     <tr><td><b>TOTAL:</b></td><td><b>${fmt(total)}</b></td></tr></table>
     <hr>
     <p class="c">THANK YOU FOR LISTENING!</p>
-    <button onclick="print()">Print / Save PDF</button>`;
+    <hr>
+    <p class="c"><small>Created by <a href="https://github.com/OngJiaLe">@OngJiaLe</a></small></p>
+    <button data-html2canvas-ignore onclick="saveImage()">Save as image</button>`;
+  // Render the PNG up front: iOS only allows share() right after a tap, not after a slow await.
+  html2canvas(r, { scale: 2 }).then(c => c.toBlob(b => {
+    image = new File([b], 'my-monthly-spotify.png', { type: 'image/png' });
+  }));
+}
+
+let image;
+function saveImage() {
+  if (!image) return; // still rendering
+  // Phones: share sheet has "Save Image" to Photos. Desktop: plain download.
+  if (navigator.canShare?.({ files: [image] })) return navigator.share({ files: [image] }).catch(() => {});
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(image);
+  a.download = image.name;
+  a.click();
 }
 
 (async () => {
