@@ -52,7 +52,7 @@ async function show(name) {
   // Render the PNG up front so the tap downloads instantly.
   const canvas = await html2canvas(r, { scale: 2 });
   canvas.toBlob(b => {
-    if (r.className === 't-' + name) image = new File([b], `my-monthly-spotify-${name}.png`, { type: 'image/png' });
+    if (r.className === 't-' + name) image = new File([b], `listening-receipt-${name}.png`, { type: 'image/png' });
   });
 }
 

@@ -22,7 +22,7 @@ function prep(items) {
 // Each design returns the receipt's inner HTML; the footer is added by show().
 const DESIGNS = {
   classic: d => `
-    <h1>MY MONTHLY SPOTIFY</h1>
+    <h1>LISTENING RECEIPT</h1>
     <p class="c">TOP ${d.count} · LAST 4 WEEKS<br>${today({ dateStyle: 'full' }).toUpperCase()}</p>
     <hr>
     ${d.tracks.map(t => `<div class="row"><div class="grow">${t.nn}. ${t.title}<small>${t.artist}</small></div><div>${t.time}</div></div>`).join('')}
@@ -47,7 +47,7 @@ const DESIGNS = {
     <div class="tape"><div class="label"><div class="hand">My Monthly Mix · ${today({ month: 'short', year: '2-digit' })}</div>
       <div class="window"><div class="reel"></div><div class="slot"></div><div class="reel"></div></div></div><div class="base"></div></div>
     <div class="jcard">
-      <div class="row" style="align-items:baseline"><h1 class="hand">My Monthly Spotify</h1><span class="k">C-${d.mins}</span></div>
+      <div class="row" style="align-items:baseline"><h1 class="hand">Listening Receipt</h1><span class="k">C-${d.mins}</span></div>
       <p class="k">TOP ${d.count} · LAST 4 WEEKS · ${today({ dateStyle: 'short' })}</p>
       <div class="sides">${side('A', d.tracks.slice(0, half))}${side('B', d.tracks.slice(half))}</div>
       <div class="row tot"><span>TOTAL RUNTIME</span><span>${d.total}</span></div>
@@ -55,7 +55,7 @@ const DESIGNS = {
   },
 
   minimal: d => `
-    <div><p class="k">MY MONTHLY SPOTIFY</p><h1>Top ${d.count}</h1><p class="sub">Last 4 weeks · ${today({ dateStyle: 'medium' })}</p></div>
+    <div><p class="k">LISTENING RECEIPT</p><h1>Top ${d.count}</h1><p class="sub">Last 4 weeks · ${today({ dateStyle: 'medium' })}</p></div>
     <div class="list">${d.tracks.map(t => `<div><div class="row"><span class="n">${t.n}</span><div class="grow"><div class="t">${t.title}</div><div class="a">${t.artist}</div></div><span class="tm">${t.time}</span></div><div class="track"><i style="width:${t.pct}%"></i></div></div>`).join('')}</div>
     <div class="row tot"><span>${d.count} tracks · total</span><b>${d.total}</b></div>`,
 };
